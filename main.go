@@ -104,6 +104,21 @@ func main() {
 	}
 	defer db.Close()
 
+	_, err = db.Exec(`
+	CREATE TABLE IF NOT EXISTS parcel (
+    number INTEGER PRIMARY KEY AUTOINCREMENT,
+    client INTEGER,
+    status TEXT,
+    address TEXT,
+    created_at TEXT
+	);
+	`)
+
+	if err != nil{
+		fmt.Println("error ocured during creating table")
+		return
+	}
+
 	store := NewParcelStore(db)
 	service := NewParcelService(store)
 
